@@ -1,0 +1,19 @@
+{
+  "title": "HINOIA",
+  "tagline": "Récits turbomédia du studio.",
+  "projects": [
+    {
+      "id": "exemple",
+      "title": "Projet d’exemple",
+      "subtitle": "Démonstration",
+      "year": "2026",
+      "description": "Un projet de démonstration publié depuis TurboMédia Studio. Supprimez-le une fois vos propres projets ajoutés.",
+      "tags": [
+        "Démo",
+        "Texte animé"
+      ],
+      "cover": "projects/exemple/assets/logo.svg",
+      "path": "projects/exemple/sequence.json"
+    }
+  ]
+}

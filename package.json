@@ -1,0 +1,13 @@
+{
+  "name": "hinoia-catalog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site de publication des projets turbomédia du studio HINOIA (statique, sans dépendance).",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "add": "node scripts/add-project.mjs",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}
