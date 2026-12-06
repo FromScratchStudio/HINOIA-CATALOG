@@ -12,27 +12,13 @@ import {
   sequenceListHtml,
 } from './render.js';
 import { applyBrand } from './brand.js';
+import { isOffline, loadJson } from './load.js';
 import { getTheme, initThemeToggle } from './theme.js';
 
 initThemeToggle(document.getElementById('theme-toggle'));
 
 const $ = (id) => document.getElementById(id);
 const state = $('state');
-
-async function fetchJson(url, what) {
-  let response;
-  try {
-    response = await fetch(url);
-  } catch {
-    throw new Error(
-      location.protocol === 'file:'
-        ? 'Ouvrez le site via un serveur (npm start) : le navigateur bloque la lecture des fichiers JSON en ouverture directe.'
-        : `${what} inaccessible.`,
-    );
-  }
-  if (!response.ok) throw new Error(`${what} introuvable (code ${response.status}).`);
-  return response.json();
-}
 
 /** Lecteur turbomédia (script `vendor/turbomedia-player.js`, chargé en `defer` avant ce module). */
 function turboMedia() {
@@ -43,7 +29,7 @@ function turboMedia() {
 async function main() {
   const catalogUrl = new URL(CATALOG_FILE, document.baseURI).href;
   const params = new URLSearchParams(location.search);
-  const catalog = normalizeCatalog(await fetchJson(catalogUrl, 'Catalogue'));
+  const catalog = normalizeCatalog(await loadJson(CATALOG_FILE, catalogUrl, 'Catalogue'));
   applyBrand(catalog, catalogUrl);
   const project = findProject(catalog, params.get('id') ?? '');
   if (!project) throw new Error('Projet introuvable.');
@@ -51,7 +37,7 @@ async function main() {
   const sequenceUrl = resolveUrl(project.path, catalogUrl);
   // Une seule lecture du projet pour la mise en page et la liste des séquences ; le lecteur la relit
   // ensuite depuis le cache HTTP (il affiche son propre écran de chargement pendant ce temps).
-  const data = await fetchJson(sequenceUrl, 'Projet');
+  const data = await loadJson(project.path, sequenceUrl, 'Projet');
   const sequences = Array.isArray(data.sequences) ? data.sequences : [];
   const initial = sequenceFromQuery(params.get('seq'), sequences.length);
 
@@ -72,7 +58,11 @@ async function main() {
   state.hidden = true;
   $('project').hidden = false;
 
-  const player = await turboMedia().mount($('stage'), sequenceUrl, playerOptions(project, getTheme(), initial));
+  // Version statique : le projet est déjà en mémoire (aucune lecture de fichier) ; `baseUrl` résout ses assets.
+  const options = playerOptions(project, getTheme(), initial);
+  const player = isOffline()
+    ? await turboMedia().mount($('stage'), data, { ...options, baseUrl: sequenceUrl })
+    : await turboMedia().mount($('stage'), sequenceUrl, options);
 
   // Le thème du site habille aussi le lecteur (bandes, contrôles, écran de chargement).
   document.addEventListener('hinoia-theme', (event) => player.setTheme(event.detail));

@@ -8,8 +8,19 @@ npm start            # http://localhost:4173  (PORT=8080 npm start pour changer 
 npm test             # tests (node --test)
 ```
 
-> Le site doit être servi en HTTP (`npm start`, ou n'importe quel hébergement statique) : un navigateur refuse de lire
-> les fichiers JSON d'une page ouverte en `file://`.
+> En développement, le site se lit en HTTP (`npm start`, ou n'importe quel hébergement statique) : un navigateur refuse
+> de lire les fichiers JSON et les modules d'une page ouverte en `file://`.
+
+## Version statique (sans serveur)
+
+```
+npm run build:static            # génère dist/  (--out <dossier> pour un autre emplacement)
+```
+
+`dist/` est autonome : ouvrez `dist/index.html` par double-clic, copiez-le sur une clé USB, ou déposez-le sur un
+hébergement de fichiers. Le JavaScript y est regroupé en scripts classiques et le catalogue comme les séquences sont
+embarqués (`offline-data.js`). **À régénérer après chaque ajout de projet ou modification du catalogue.**
+Les vidéos et sons lus en `file://` dépendent du navigateur ; en cas de doute, un hébergement reste le plus sûr.
 
 ## Ajouter un projet
 
@@ -95,5 +106,5 @@ css/site.css                  identité (jetons du site HINOIA)
 js/                           render.js (pur, testé) · brand.js · home.js · project.js · theme.js
 vendor/turbomedia-player.js   lecteur turbomédia (partagé par tous les projets)
 projects/<id>/                sequence.json + assets/ de chaque projet
-scripts/                      serve.mjs · add-project.mjs
+scripts/                      serve.mjs · add-project.mjs · build-static.mjs
 ```
