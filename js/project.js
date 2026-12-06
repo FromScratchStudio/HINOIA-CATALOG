@@ -1,5 +1,4 @@
 import {
-  CATALOG_FILE,
   escapeHtml,
   findProject,
   neighbours,
@@ -12,7 +11,7 @@ import {
   sequenceListHtml,
 } from './render.js';
 import { applyBrand } from './brand.js';
-import { isOffline, loadJson } from './load.js';
+import { loadCatalog, loadJson } from './load.js';
 import { getTheme, initThemeToggle } from './theme.js';
 
 initThemeToggle(document.getElementById('theme-toggle'));
@@ -27,9 +26,9 @@ function turboMedia() {
 }
 
 async function main() {
-  const catalogUrl = new URL(CATALOG_FILE, document.baseURI).href;
   const params = new URLSearchParams(location.search);
-  const catalog = normalizeCatalog(await loadJson(CATALOG_FILE, catalogUrl, 'Catalogue'));
+  const { raw, url: catalogUrl } = await loadCatalog(document.baseURI);
+  const catalog = normalizeCatalog(raw);
   applyBrand(catalog, catalogUrl);
   const project = findProject(catalog, params.get('id') ?? '');
   if (!project) throw new Error('Projet introuvable.');
@@ -37,7 +36,7 @@ async function main() {
   const sequenceUrl = resolveUrl(project.path, catalogUrl);
   // Une seule lecture du projet pour la mise en page et la liste des séquences ; le lecteur la relit
   // ensuite depuis le cache HTTP (il affiche son propre écran de chargement pendant ce temps).
-  const data = await loadJson(project.path, sequenceUrl, 'Projet');
+  const data = await loadJson(sequenceUrl, 'Projet');
   const sequences = Array.isArray(data.sequences) ? data.sequences : [];
   const initial = sequenceFromQuery(params.get('seq'), sequences.length);
 
@@ -58,9 +57,9 @@ async function main() {
   state.hidden = true;
   $('project').hidden = false;
 
-  // Version statique : le projet est déjà en mémoire (aucune lecture de fichier) ; `baseUrl` résout ses assets.
+  // En file:// le projet est déjà en mémoire (aucune lecture de fichier) ; `baseUrl` résout ses assets.
   const options = playerOptions(project, getTheme(), initial);
-  const player = isOffline()
+  const player = location.protocol === 'file:'
     ? await turboMedia().mount($('stage'), data, { ...options, baseUrl: sequenceUrl })
     : await turboMedia().mount($('stage'), sequenceUrl, options);
 

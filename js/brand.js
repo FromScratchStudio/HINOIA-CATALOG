@@ -1,4 +1,4 @@
-// Identité du catalogue (nom + logo) lue dans hinoia-catalog.json et appliquée à la page.
+// Identité du catalogue (nom + logo) lue dans catalogue.json et appliquée à la page.
 import { resolveUrl } from './render.js';
 
 /** Applique `title`, `logo` et `logoFollowsTheme` du catalogue normalisé ; `catalogUrl` sert à résoudre le chemin du logo. */
