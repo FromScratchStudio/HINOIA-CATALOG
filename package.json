@@ -8,7 +8,7 @@
     "start": "node scripts/serve.mjs",
     "add": "node scripts/add-project.mjs",
     "test": "node --test",
-    "build:static": "node scripts/build-static.mjs"
+    "pack": "node scripts/pack.mjs"
   },
   "engines": { "node": ">=20" }
 }

@@ -33,7 +33,7 @@ test('normalizeCatalog : seules les options de player connues sont gardées', ()
 });
 
 test('cardHtml : couverture résolue depuis le catalogue, texte échappé, lien vers la page projet', () => {
-  const html = cardHtml(normalizeCatalog({ projects: [entry('a', { title: 'Les <Ombres>', cover: 'projects/a/assets/c.jpg', subtitle: 'BD', year: 2026 })] }).projects[0], 'https://site.fr/hinoia-catalog.json');
+  const html = cardHtml(normalizeCatalog({ projects: [entry('a', { title: 'Les <Ombres>', cover: 'projects/a/assets/c.jpg', subtitle: 'BD', year: 2026 })] }).projects[0], 'https://site.fr/catalogue.json');
   assert.match(html, /src="https:\/\/site\.fr\/projects\/a\/assets\/c\.jpg"/);
   assert.match(html, /Les &lt;Ombres&gt;/);
   assert.match(html, /href="project\.html\?id=a"/);

@@ -1,6 +1,6 @@
-import { CATALOG_FILE, gridHtml, normalizeCatalog } from './render.js';
+import { gridHtml, normalizeCatalog } from './render.js';
 import { applyBrand } from './brand.js';
-import { loadJson } from './load.js';
+import { loadCatalog } from './load.js';
 import { initThemeToggle } from './theme.js';
 
 initThemeToggle(document.getElementById('theme-toggle'));
@@ -9,8 +9,8 @@ const state = document.getElementById('state');
 const grid = document.getElementById('grid');
 
 async function main() {
-  const url = new URL(CATALOG_FILE, document.baseURI).href;
-  const catalog = normalizeCatalog(await loadJson(CATALOG_FILE, url, 'Catalogue'));
+  const { raw, url } = await loadCatalog(document.baseURI);
+  const catalog = normalizeCatalog(raw);
   for (const warning of catalog.warnings) console.warn(`[hinoia-catalog] ${warning}`);
 
   applyBrand(catalog, url);
