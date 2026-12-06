@@ -1,0 +1,237 @@
+/* HINOIA — catalogue. Mêmes jetons que le site HINOIA : noir absolu, tuiles graphite chaud,
+   sans-serif géométrique fin, logo inversé selon le thème. Sombre par défaut. */
+
+:root {
+  --background: #000000;
+  --foreground: #ffffff;
+  --panel: #3d3431;
+  --panel-hover: #4e4441;
+  --muted: rgba(255, 255, 255, 0.55);
+  --faint: rgba(255, 255, 255, 0.3);
+  --line: rgba(255, 255, 255, 0.14);
+  --line-strong: rgba(255, 255, 255, 0.4);
+  --selection: rgba(255, 255, 255, 0.2);
+  --logo-filter: invert(1);
+  --logo-url: url('../assets/hinoia-logo.png');
+  --shell-x: clamp(1.25rem, 8vw, 9rem);
+  --gap: clamp(0.9rem, 3.2vw, 3rem);
+  --content: 90rem;
+  --bar-h: clamp(4rem, 9vh, 5.5rem);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  color-scheme: dark;
+}
+:root[data-theme='light'] {
+  --background: #ffffff;
+  --foreground: #000000;
+  --panel: #e9e5e2;
+  --panel-hover: #dcd7d3;
+  --muted: rgba(0, 0, 0, 0.5);
+  --faint: rgba(0, 0, 0, 0.38);
+  --line: rgba(0, 0, 0, 0.16);
+  --line-strong: rgba(0, 0, 0, 0.45);
+  --selection: rgba(0, 0, 0, 0.15);
+  --logo-filter: none;
+  color-scheme: light;
+}
+/* `logoFollowsTheme: false` dans le catalogue : le logo garde ses couleurs dans les deux thèmes. */
+:root[data-logo='fixed'] { --logo-filter: none; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; background: var(--background); }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Futura', 'Century Gothic', 'Avenir Next', 'Trebuchet MS', system-ui, sans-serif;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 1px solid var(--line-strong); outline-offset: 4px; }
+::selection { background: var(--selection); color: var(--foreground); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ─── Barre fixe : retour · logo · thème ─────────────────────────────────── */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  height: var(--bar-h);
+  padding: 0 var(--shell-x);
+  background: linear-gradient(var(--background) 55%, transparent);
+}
+.site-header__end { justify-self: end; }
+.wordmark { display: flex; transition: opacity 0.25s var(--ease); }
+.wordmark:hover { opacity: 0.6; }
+.wordmark__logo { width: clamp(1.8rem, 3vw, 2.4rem); height: auto; filter: var(--logo-filter); }
+.back-link,
+.theme-toggle {
+  justify-self: start;
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: clamp(0.65rem, 1vw, 0.8rem);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.25s var(--ease);
+}
+.back-link:hover,
+.theme-toggle:hover { color: var(--foreground); }
+
+/* ─── Page ───────────────────────────────────────────────────────────────── */
+.page {
+  flex: 1;
+  width: 100%;
+  max-width: calc(var(--content) + 2 * var(--shell-x));
+  margin: 0 auto;
+  padding: calc(var(--bar-h) + clamp(1.5rem, 5vh, 3.5rem)) var(--shell-x) clamp(3rem, 8vh, 6rem);
+}
+.eyebrow {
+  margin: 0;
+  color: var(--faint);
+  font-size: 0.65rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+}
+.intro { max-width: 48ch; margin: 0 auto clamp(2.5rem, 7vh, 4.5rem); text-align: center; }
+.intro h1 {
+  margin: 0.8rem 0 0;
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  font-weight: 200;
+  letter-spacing: 0.04em;
+}
+.intro__tagline { margin: 1.1rem 0 0; color: var(--muted); font-size: 0.95rem; line-height: 1.75; }
+.state { margin: 4rem 0; color: var(--faint); text-align: center; letter-spacing: 0.08em; }
+.state--error { color: var(--muted); }
+.site-footer {
+  padding: clamp(2rem, 6vh, 4rem) 0;
+  color: var(--faint);
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* ─── Grille de couvertures ──────────────────────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.card { animation: rise 0.7s var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+.card__link { display: grid; gap: 0.9rem; }
+.card__cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--panel);
+  transition: background 0.35s var(--ease);
+}
+.card__cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease), opacity 0.35s var(--ease);
+}
+.card__placeholder {
+  position: absolute;
+  inset: 0;
+  background: var(--logo-url) center / 34% no-repeat;
+  filter: var(--logo-filter);
+  opacity: 0.12;
+}
+.card__link:hover .card__cover,
+.card__link:focus-visible .card__cover { background: var(--panel-hover); }
+.card__link:hover img,
+.card__link:focus-visible img { transform: scale(1.04); }
+.card__meta { display: grid; gap: 0.3rem; }
+.card__title { font-size: 1rem; letter-spacing: 0.06em; }
+.card__sub { color: var(--faint); font-size: 0.65rem; letter-spacing: 0.28em; text-transform: uppercase; }
+
+/* ─── Page projet ────────────────────────────────────────────────────────── */
+.tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin: 1.4rem 0 0; padding: 0; list-style: none; }
+.tags li {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.62rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+/* Hauteur du lecteur plafonnée à 78 % de l'écran, proportions de la scène conservées (--ratio). */
+.stage-wrap { --ratio: 1.7778; display: flex; justify-content: center; }
+.stage {
+  width: min(100%, calc(78vh * var(--ratio)));
+  background: #000;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.section-title {
+  margin: clamp(3rem, 9vh, 5rem) auto 1.2rem;
+  color: var(--faint);
+  font-size: 0.65rem;
+  font-weight: 300;
+  letter-spacing: 0.34em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.seq-list { max-width: 40rem; margin: 0 auto; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.seq {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr auto;
+  gap: 0.8rem;
+  align-items: baseline;
+  width: 100%;
+  padding: 1rem 0.2rem;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  color: var(--muted);
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.25s var(--ease), padding 0.35s var(--ease);
+}
+.seq:hover { color: var(--foreground); padding-left: 0.6rem; }
+.seq[aria-current='true'] { color: var(--foreground); padding-left: 0.6rem; box-shadow: inset 2px 0 0 var(--foreground); }
+.seq__n,
+.seq__time { color: var(--faint); font-size: 0.7rem; letter-spacing: 0.2em; font-variant-numeric: tabular-nums; }
+.seq__name { font-size: 0.98rem; letter-spacing: 0.04em; }
+.neighbours {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: clamp(3rem, 9vh, 5.5rem);
+  padding-top: 1.6rem;
+  border-top: 1px solid var(--line);
+}
+.neighbours a { display: grid; gap: 0.3rem; color: var(--muted); transition: color 0.25s var(--ease); }
+.neighbours a:last-child { text-align: right; }
+.neighbours a:hover { color: var(--foreground); }
+.neighbours__label { color: var(--faint); font-size: 0.62rem; letter-spacing: 0.28em; text-transform: uppercase; }
+.neighbours__title { font-size: 1rem; letter-spacing: 0.04em; }
+
+@media (max-width: 36rem) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .card__title { font-size: 0.9rem; }
+  .stage { width: 100%; }
+}

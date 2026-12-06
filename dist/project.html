@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Projet</title>
+<link rel="icon" href="assets/hinoia-logo.png" /><!-- remplacé par le logo du catalogue -->
+<link rel="stylesheet" href="css/site.css" />
+<!-- Thème mémorisé appliqué avant le premier rendu (sombre par défaut). -->
+<script>try{var t=localStorage.getItem('hinoia-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<!-- Lecteur turbomédia (voir vendor/) : expose window.TurboMedia. -->
+<script src="vendor/turbomedia-player.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="back-link" href="./">← Catalogue</a>
+  <a class="wordmark" href="./" aria-label="Accueil"><img class="wordmark__logo" alt="" width="40" height="40" hidden /></a>
+  <div class="site-header__end"><button type="button" class="theme-toggle" id="theme-toggle"></button></div>
+</header>
+
+<main class="page page--project">
+  <p class="state" id="state" role="status">Chargement du projet…</p>
+
+  <article id="project" hidden>
+    <header class="intro">
+      <p class="eyebrow" id="project-meta"></p>
+      <h1 id="project-title"></h1>
+      <p class="intro__tagline" id="project-description" hidden></p>
+      <ul class="tags" id="project-tags" hidden></ul>
+    </header>
+
+    <div class="stage-wrap" id="stage-wrap">
+      <div class="stage" id="stage" aria-label="Lecteur du projet"></div>
+    </div>
+
+    <section class="sequences" id="sequences" hidden>
+      <h2 class="section-title">Séquences</h2>
+      <ol class="seq-list" id="seq-list"></ol>
+    </section>
+
+    <nav class="neighbours" id="neighbours" aria-label="Autres projets" hidden>
+      <a id="neighbour-prev" href="#"></a>
+      <a id="neighbour-next" href="#"></a>
+    </nav>
+  </article>
+</main>
+
+<footer class="site-footer"></footer>
+<script src="js/project.bundle.js" defer></script>
+</body>
+</html>
