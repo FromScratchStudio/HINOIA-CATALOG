@@ -1,4 +1,5 @@
 import { CATALOG_FILE, gridHtml, normalizeCatalog } from './render.js';
+import { applyBrand } from './brand.js';
 import { initThemeToggle } from './theme.js';
 
 initThemeToggle(document.getElementById('theme-toggle'));
@@ -22,13 +23,14 @@ async function main() {
   const catalog = normalizeCatalog(await response.json());
   for (const warning of catalog.warnings) console.warn(`[hinoia-catalog] ${warning}`);
 
+  applyBrand(catalog, url);
   document.getElementById('catalog-title').textContent = catalog.title;
   if (catalog.tagline) {
     const tagline = document.getElementById('catalog-tagline');
     tagline.textContent = catalog.tagline;
     tagline.hidden = false;
   }
-  document.title = catalog.title === 'HINOIA' ? 'HINOIA — Catalogue' : `${catalog.title} — Catalogue`;
+  document.title = `${catalog.title} — Catalogue`;
 
   if (catalog.projects.length === 0) {
     state.textContent = 'Aucun projet publié pour l’instant.';

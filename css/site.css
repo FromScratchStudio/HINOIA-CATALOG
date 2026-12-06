@@ -12,6 +12,7 @@
   --line-strong: rgba(255, 255, 255, 0.4);
   --selection: rgba(255, 255, 255, 0.2);
   --logo-filter: invert(1);
+  --logo-url: url('../assets/hinoia-logo.png');
   --shell-x: clamp(1.25rem, 8vw, 9rem);
   --gap: clamp(0.9rem, 3.2vw, 3rem);
   --content: 90rem;
@@ -32,6 +33,8 @@
   --logo-filter: none;
   color-scheme: light;
 }
+/* `logoFollowsTheme: false` dans le catalogue : le logo garde ses couleurs dans les deux thèmes. */
+:root[data-logo='fixed'] { --logo-filter: none; }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -154,7 +157,7 @@ button { font: inherit; color: inherit; }
 .card__placeholder {
   position: absolute;
   inset: 0;
-  background: url('../assets/hinoia-logo.png') center / 34% no-repeat;
+  background: var(--logo-url) center / 34% no-repeat;
   filter: var(--logo-filter);
   opacity: 0.12;
 }
