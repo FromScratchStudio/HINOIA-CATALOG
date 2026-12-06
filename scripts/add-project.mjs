@@ -14,7 +14,7 @@ import { parseArgs } from 'node:util';
 import { buildEntry, EXPORT_EXCLUDED, isValidId, slugify, upsertProject } from './catalog-lib.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const catalogPath = join(root, 'hinoia-catalog.json');
+const catalogPath = ['catalogue.json', 'hinoia-catalog.json'].map((f) => join(root, f)).find(existsSync) ?? join(root, 'catalogue.json');
 
 const { values: opts, positionals } = parseArgs({
   allowPositionals: true,

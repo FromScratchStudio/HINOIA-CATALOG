@@ -1,5 +1,6 @@
-import { CATALOG_FILE, gridHtml, normalizeCatalog } from './render.js';
+import { gridHtml, normalizeCatalog } from './render.js';
 import { applyBrand } from './brand.js';
+import { loadCatalog } from './load.js';
 import { initThemeToggle } from './theme.js';
 
 initThemeToggle(document.getElementById('theme-toggle'));
@@ -8,19 +9,8 @@ const state = document.getElementById('state');
 const grid = document.getElementById('grid');
 
 async function main() {
-  const url = new URL(CATALOG_FILE, document.baseURI).href;
-  let response;
-  try {
-    response = await fetch(url);
-  } catch {
-    throw new Error(
-      location.protocol === 'file:'
-        ? 'Ouvrez le site via un serveur (npm start) : le navigateur bloque la lecture des fichiers JSON en ouverture directe.'
-        : 'Catalogue inaccessible.',
-    );
-  }
-  if (!response.ok) throw new Error(`Catalogue introuvable (${CATALOG_FILE}, code ${response.status}).`);
-  const catalog = normalizeCatalog(await response.json());
+  const { raw, url } = await loadCatalog(document.baseURI);
+  const catalog = normalizeCatalog(raw);
   for (const warning of catalog.warnings) console.warn(`[hinoia-catalog] ${warning}`);
 
   applyBrand(catalog, url);

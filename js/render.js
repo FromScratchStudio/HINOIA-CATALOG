@@ -1,10 +1,11 @@
 // Fonctions pures du catalogue (aucun accès au DOM) : normalisation du JSON et génération du HTML.
 // Testées avec `node --test` (voir test/render.test.js).
 
-export const CATALOG_FILE = 'hinoia-catalog.json';
+/** Noms acceptés pour le catalogue, par ordre de préférence. */
+export const CATALOG_FILES = ['catalogue.json', 'hinoia-catalog.json'];
 export const DEFAULT_LOGO = 'assets/hinoia-logo.png';
 
-/** Options du player que le catalogue peut régler par projet (`player` dans hinoia-catalog.json). */
+/** Options du player que le catalogue peut régler par projet (`player` dans catalogue.json). */
 export const PLAYER_OPTION_KEYS = ['mode', 'loop', 'controls', 'startOverlay', 'keyboard', 'clickToAdvance', 'deformBackend', 'preload', 'splashMinMs'];
 
 const text = (value) => (typeof value === 'string' && value.trim() ? value.trim() : undefined);
@@ -19,7 +20,7 @@ export function resolveUrl(path, base) {
 }
 
 /**
- * Normalise le contenu de hinoia-catalog.json. Une entrée sans `id`, `title` ou `path` est écartée (avec un
+ * Normalise le contenu de catalogue.json. Une entrée sans `id`, `title` ou `path` est écartée (avec un
  * avertissement) plutôt que de faire échouer tout le site ; un `id` en double ne garde que la première.
  */
 export function normalizeCatalog(raw) {
