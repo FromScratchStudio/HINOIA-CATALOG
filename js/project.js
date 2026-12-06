@@ -11,6 +11,7 @@ import {
   sequenceFromQuery,
   sequenceListHtml,
 } from './render.js';
+import { applyBrand } from './brand.js';
 import { getTheme, initThemeToggle } from './theme.js';
 
 initThemeToggle(document.getElementById('theme-toggle'));
@@ -43,6 +44,7 @@ async function main() {
   const catalogUrl = new URL(CATALOG_FILE, document.baseURI).href;
   const params = new URLSearchParams(location.search);
   const catalog = normalizeCatalog(await fetchJson(catalogUrl, 'Catalogue'));
+  applyBrand(catalog, catalogUrl);
   const project = findProject(catalog, params.get('id') ?? '');
   if (!project) throw new Error('Projet introuvable.');
 
@@ -53,7 +55,7 @@ async function main() {
   const sequences = Array.isArray(data.sequences) ? data.sequences : [];
   const initial = sequenceFromQuery(params.get('seq'), sequences.length);
 
-  document.title = `${project.title} — HINOIA`;
+  document.title = `${project.title} — ${catalog.title}`;
   $('project-meta').textContent = projectMeta(project) || 'Projet';
   $('project-title').textContent = project.title;
   if (project.description) {

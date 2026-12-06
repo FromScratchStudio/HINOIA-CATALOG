@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>HINOIA — Catalogue</title>
-<meta name="description" content="Catalogue des récits turbomédia du studio HINOIA." />
-<link rel="icon" href="assets/hinoia-logo.png" />
+<title>Catalogue</title>
+<meta name="description" content="Catalogue de récits turbomédia." />
+<link rel="icon" href="assets/hinoia-logo.png" /><!-- remplacé par le logo du catalogue -->
 <link rel="stylesheet" href="css/site.css" />
 <!-- Thème mémorisé appliqué avant le premier rendu (sombre par défaut). -->
 <script>try{var t=localStorage.getItem('hinoia-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -13,14 +13,14 @@
 <body>
 <header class="site-header">
   <span></span>
-  <a class="wordmark" href="./" aria-label="HINOIA — accueil"><img class="wordmark__logo" src="assets/hinoia-logo.png" alt="" width="40" height="40" /></a>
+  <a class="wordmark" href="./" aria-label="Accueil"><img class="wordmark__logo" alt="" width="40" height="40" hidden /></a>
   <div class="site-header__end"><button type="button" class="theme-toggle" id="theme-toggle"></button></div>
 </header>
 
 <main class="page">
   <header class="intro">
     <p class="eyebrow">Catalogue turbomédia</p>
-    <h1 id="catalog-title">HINOIA</h1>
+    <h1 id="catalog-title"></h1>
     <p class="intro__tagline" id="catalog-tagline" hidden></p>
   </header>
 
@@ -28,7 +28,7 @@
   <ul class="grid" id="grid" hidden></ul>
 </main>
 
-<footer class="site-footer">HINOIA</footer>
+<footer class="site-footer"></footer>
 <script type="module" src="js/home.js"></script>
 </body>
 </html>

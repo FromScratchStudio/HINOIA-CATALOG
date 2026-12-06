@@ -62,6 +62,19 @@ projet exporté avec un lecteur récent peut utiliser des fonctions que l'ancien
 L'ordre de la liste est celui de la grille. Pour retirer un projet : supprimer son entrée et son dossier `projects/<id>/`.
 Les chemins sont relatifs à `hinoia-catalog.json` ; les ressources d'un projet peuvent aussi être des URL absolues.
 
+## Nom et logo
+
+En tête de `hinoia-catalog.json` :
+
+```json
+{ "title": "Mon studio", "logo": "assets/mon-logo.svg", "logoFollowsTheme": false }
+```
+
+- `title` : nom du catalogue (titre de page, onglet, pied de page).
+- `logo` : image (PNG/SVG, chemin relatif au catalogue ou URL) — en-tête, favicon, vignettes sans couverture.
+- `logoFollowsTheme` (défaut `true`) : `true` inverse le logo en thème sombre (prévu pour un logo noir sur fond transparent) ;
+  `false` le garde tel quel dans les deux thèmes (logo en couleurs, ou déjà adapté).
+
 ## Page projet
 
 `project.html?id=<id>` monte le lecteur turbomédia (`vendor/turbomedia-player.js`) sur le `sequence.json` du projet, avec
@@ -79,7 +92,7 @@ Le lecteur suit le thème du site.
 index.html · project.html     pages
 hinoia-catalog.json           liste des projets
 css/site.css                  identité (jetons du site HINOIA)
-js/                           render.js (pur, testé) · home.js · project.js · theme.js
+js/                           render.js (pur, testé) · brand.js · home.js · project.js · theme.js
 vendor/turbomedia-player.js   lecteur turbomédia (partagé par tous les projets)
 projects/<id>/                sequence.json + assets/ de chaque projet
 scripts/                      serve.mjs · add-project.mjs

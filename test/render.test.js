@@ -19,6 +19,14 @@ test('normalizeCatalog : titre par défaut, JSON invalide toléré', () => {
   assert.deepEqual(normalizeCatalog(null).projects, []);
 });
 
+test('normalizeCatalog : logo et nom personnalisables, valeurs par défaut sûres', () => {
+  const d = normalizeCatalog({});
+  assert.equal(d.logo, 'assets/hinoia-logo.png');
+  assert.equal(d.logoFollowsTheme, true);
+  const c = normalizeCatalog({ title: 'Mon studio', logo: 'assets/mien.svg', logoFollowsTheme: false });
+  assert.deepEqual([c.title, c.logo, c.logoFollowsTheme], ['Mon studio', 'assets/mien.svg', false]);
+});
+
 test('normalizeCatalog : seules les options de player connues sont gardées', () => {
   const [p] = normalizeCatalog({ projects: [entry('a', { player: { mode: 'continuous', loop: true, evil: 1, theme: 'light' } })] }).projects;
   assert.deepEqual(p.player, { mode: 'continuous', loop: true });

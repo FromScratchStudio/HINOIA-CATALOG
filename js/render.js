@@ -2,6 +2,7 @@
 // Testées avec `node --test` (voir test/render.test.js).
 
 export const CATALOG_FILE = 'hinoia-catalog.json';
+export const DEFAULT_LOGO = 'assets/hinoia-logo.png';
 
 /** Options du player que le catalogue peut régler par projet (`player` dans hinoia-catalog.json). */
 export const PLAYER_OPTION_KEYS = ['mode', 'loop', 'controls', 'startOverlay', 'keyboard', 'clickToAdvance', 'deformBackend', 'preload', 'splashMinMs'];
@@ -47,7 +48,16 @@ export function normalizeCatalog(raw) {
       player,
     });
   });
-  return { title: text(source.title) ?? 'HINOIA', tagline: text(source.tagline), projects, warnings };
+  return {
+    title: text(source.title) ?? 'HINOIA',
+    tagline: text(source.tagline),
+    // Logo : chemin relatif au catalogue ou URL. `logoFollowsTheme` (défaut : true) l'inverse en thème sombre
+    // (logo noir sur transparent) ; à mettre sur false pour un logo en couleurs, identique dans les deux thèmes.
+    logo: text(source.logo) ?? DEFAULT_LOGO,
+    logoFollowsTheme: source.logoFollowsTheme !== false,
+    projects,
+    warnings,
+  };
 }
 
 export const findProject = (catalog, id) => catalog.projects.find((p) => p.id === id);
